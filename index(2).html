@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090708">
+<title>Pochita • Start</title>
+<style>
+:root{--bg:#090708;--red:#a20e20;--red2:#e12636;--cream:#f4e8d9;--muted:#b9a9a7;--panel:rgba(28,13,17,.78)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--cream);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+body{min-height:100svh;overflow-x:hidden;background:radial-gradient(ellipse at 50% 28%,rgba(122,12,29,.32),transparent 42%),linear-gradient(160deg,#090708 0%,#16090d 52%,#080708 100%);}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;background-image:repeating-linear-gradient(135deg,transparent 0 22px,rgba(255,255,255,.08) 23px,transparent 24px 48px);mask-image:linear-gradient(to bottom,black,transparent 75%)}
+.wrap{width:min(100%,520px);margin:auto;padding:calc(env(safe-area-inset-top) + 24px) 22px calc(env(safe-area-inset-bottom) + 30px);min-height:100svh;display:flex;flex-direction:column;align-items:center;position:relative}
+.topline{width:100%;display:flex;justify-content:space-between;align-items:center;color:#d5bfc0;font-size:10px;letter-spacing:.22em;text-transform:uppercase}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red2);box-shadow:0 0 12px var(--red2);margin-right:7px}
+.hero{width:100%;display:flex;flex-direction:column;align-items:center;margin-top:24px;position:relative}.eyebrow{font-size:10px;letter-spacing:.42em;color:#d35a65;text-transform:uppercase;margin-bottom:5px}.clock{font-size:clamp(48px,14vw,68px);font-weight:750;letter-spacing:-.065em;line-height:1;font-variant-numeric:tabular-nums;text-shadow:0 0 28px rgba(225,38,54,.18)}.date{margin-top:8px;color:var(--muted);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.art{width:min(82vw,340px);height:260px;margin:5px auto -2px;position:relative;display:grid;place-items:center}.halo{position:absolute;width:220px;height:220px;border-radius:50%;border:1px solid rgba(205,31,52,.35);box-shadow:0 0 55px rgba(160,10,30,.14),inset 0 0 35px rgba(160,10,30,.12)}.halo:before,.halo:after{content:"";position:absolute;inset:15px;border:1px dashed rgba(225,38,54,.22);border-radius:50%}.halo:after{inset:-13px;border-style:solid;opacity:.4}
+.pochita{width:270px;max-width:90%;filter:drop-shadow(0 16px 22px rgba(0,0,0,.6));position:relative;z-index:1}.slash{position:absolute;width:115%;height:1px;background:linear-gradient(90deg,transparent,rgba(225,38,54,.8),transparent);transform:rotate(-17deg);top:52%;opacity:.6}
+.search{width:100%;display:flex;gap:10px;margin-top:4px;padding:7px;background:rgba(35,15,20,.88);border:1px solid rgba(209,47,65,.48);border-radius:16px;box-shadow:0 10px 35px rgba(0,0,0,.25)}.search input{min-width:0;flex:1;background:transparent;border:0;outline:0;color:var(--cream);font:inherit;padding:10px 9px;font-size:14px}.search input::placeholder{color:#9e8588}.search button{border:0;border-radius:11px;background:linear-gradient(135deg,#b9152b,#74101e);color:white;padding:0 17px;font-weight:700;letter-spacing:.05em}
+.section{width:100%;margin-top:25px}.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.section-head span:first-child{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#d35a65}.section-head span:last-child{font-size:10px;color:#8e777a;letter-spacing:.12em}.links{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:76px;text-decoration:none;color:var(--cream);background:var(--panel);border:1px solid rgba(198,52,68,.25);border-radius:15px;transition:transform .15s,border-color .15s}.tile:active{transform:scale(.96);border-color:var(--red2)}.ico{width:32px;height:32px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(191,24,47,.34),rgba(68,16,25,.7));color:#ffe5df;font-size:14px;font-weight:800}.tile small{font-size:10px;color:#d6c4c2}.footer{margin-top:auto;padding-top:27px;color:#806c70;font-size:9px;letter-spacing:.22em;text-transform:uppercase;text-align:center}
+@media(min-height:800px){.hero{margin-top:35px}.art{height:300px;margin-top:14px}.section{margin-top:30px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+ <div class="topline"><span><i class="dot"></i>Chainsaw mode</span><span>Public safety devil dept.</span></div>
+ <section class="hero">
+  <div class="eyebrow">Have a good hunt</div>
+  <div class="clock" id="clock">00:00</div>
+  <div class="date" id="date">Суббота · 12 декабря</div>
+  <div class="art" aria-label="Оригинальная иллюстрация оранжевого бензопильного пса">
+   <div class="halo"></div><div class="slash"></div>
+   <svg class="pochita" viewBox="0 0 340 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Почита, стилизованный оранжевый пёс-бензопила">
+    <defs><linearGradient id="fur" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff9b35"/><stop offset=".55" stop-color="#e8661e"/><stop offset="1" stop-color="#a93619"/></linearGradient><linearGradient id="blade" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#f1e8df"/><stop offset=".55" stop-color="#aeb0b5"/><stop offset="1" stop-color="#55565e"/></linearGradient></defs>
+    <!-- chainsaw blade -->
+    <path d="M157 82 L177 18 Q181 6 193 10 L207 15 Q216 19 211 31 L192 91" fill="url(#blade)" stroke="#292329" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M177 28l9 3m-16 12 9 3m-16 12 9 3m-16 12 9 3" stroke="#4c4143" stroke-width="4" stroke-linecap="round"/>
+    <!-- body -->
+    <path d="M74 130 Q76 92 121 83 Q165 70 211 100 Q251 126 252 171 Q252 211 214 226 Q166 245 105 219 Q68 203 65 168Z" fill="url(#fur)" stroke="#52231d" stroke-width="8"/>
+    <!-- ears -->
+    <path d="M91 112 Q56 105 42 65 Q35 42 53 48 Q87 61 112 100Z" fill="#e87528" stroke="#52231d" stroke-width="8"/>
+    <path d="M216 112 Q246 75 281 80 Q300 84 285 104 Q267 128 239 137Z" fill="#f18a2d" stroke="#52231d" stroke-width="8"/>
+    <!-- face -->
+    <path d="M107 127 Q132 112 154 127 Q167 141 157 160 Q143 176 118 164 Q101 153 107 127Z" fill="#f7e4c9" opacity=".95"/>
+    <path d="M170 126 Q194 111 215 128 Q226 145 211 163 Q190 176 173 160 Q162 145 170 126Z" fill="#f7e4c9" opacity=".95"/>
+    <ellipse cx="137" cy="143" rx="7" ry="10" fill="#21191b"/><ellipse cx="192" cy="143" rx="7" ry="10" fill="#21191b"/>
+    <path d="M151 174 Q166 164 179 174 Q176 190 165 191 Q154 188 151 174Z" fill="#2b1b1b"/>
+    <path d="M165 190 Q163 199 153 199" fill="none" stroke="#5a2922" stroke-width="4" stroke-linecap="round"/>
+    <!-- handle -->
+    <path d="M237 160 Q281 151 288 179 Q292 196 275 204 L249 211" fill="none" stroke="#272126" stroke-width="12" stroke-linecap="round"/>
+    <path d="M239 160 Q280 151 286 178" fill="none" stroke="#e6d9cf" stroke-width="3" stroke-linecap="round"/>
+    <!-- paws -->
+    <path d="M91 205 Q77 224 91 237 Q108 246 122 230 L126 217M193 222 Q194 245 215 246 Q234 245 232 225" fill="#e96c24" stroke="#52231d" stroke-width="7" stroke-linecap="round"/>
+    <path d="M104 231l-3 7m13-8-2 8m107-10 2 8" stroke="#5a2922" stroke-width="3" stroke-linecap="round"/>
+    <!-- tiny pull cord -->
+    <path d="M161 82 Q153 60 137 65" fill="none" stroke="#282126" stroke-width="6" stroke-linecap="round"/><circle cx="132" cy="65" r="7" fill="#d8c9bd" stroke="#282126" stroke-width="4"/>
+   </svg>
+  </div>
+ </section>
+ <form class="search" action="https://www.google.com/search" method="get"><input name="q" type="search" placeholder="Ищи что-нибудь..." autocomplete="off" aria-label="Поиск Google"><button type="submit">НАЙТИ</button></form>
+ <section class="section"><div class="section-head"><span>Быстрый доступ</span><span>YOUR LINKS</span></div><div class="links">
+  <a class="tile" href="https://www.youtube.com/"><span class="ico">▶</span><small>YouTube</small></a>
+  <a class="tile" href="https://www.tiktok.com/"><span class="ico">♪</span><small>TikTok</small></a>
+  <a class="tile" href="https://store.steampowered.com/"><span class="ico">S</span><small>Steam</small></a>
+  <a class="tile" href="https://www.google.com/"><span class="ico">G</span><small>Google</small></a>
+  <a class="tile" href="https://www.reddit.com/"><span class="ico">r/</span><small>Reddit</small></a>
+  <a class="tile" href="https://www.pinterest.com/"><span class="ico">P</span><small>Pinterest</small></a>
+  <a class="tile" href="https://www.twitch.tv/"><span class="ico">▣</span><small>Twitch</small></a>
+  <a class="tile" href="https://mail.google.com/"><span class="ico">✉</span><small>Gmail</small></a>
+ </div></section>
+ <div class="footer">Small dog. Big chainsaw energy.</div>
+</main>
+<script>
+const clock=document.getElementById('clock'),date=document.getElementById('date');
+function tick(){const d=new Date();clock.textContent=new Intl.DateTimeFormat('ru-RU',{hour:'2-digit',minute:'2-digit',hour12:false}).format(d);date.textContent=new Intl.DateTimeFormat('ru-RU',{weekday:'long',day:'numeric',month:'long'}).format(d)}tick();setInterval(tick,1000);
+</script>
+</body></html>
